@@ -1,0 +1,22 @@
+{
+  "station": "白沙",
+  "edition": "初测",
+  "code": "B1",
+  "rows": [
+    {
+      "point": "CREST-1",
+      "time": "08:00",
+      "value": 13.9
+    },
+    {
+      "point": "CREST-2",
+      "time": "09:00",
+      "value": 14.2
+    },
+    {
+      "point": "CREST-3",
+      "time": "10:00",
+      "value": 13.4
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "station": "白沙",
+  "edition": "初测",
+  "code": "B1",
+  "rows": [
+    {
+      "point": "ICE-1",
+      "time": "08:00",
+      "value": 11.0
+    },
+    {
+      "point": "ICE-2",
+      "time": "09:00",
+      "value": 12.0
+    },
+    {
+      "point": "ICE-3",
+      "time": "10:00",
+      "value": 9.0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "station": "青溪",
+  "edition": "复测",
+  "code": "Q2",
+  "rows": [
+    {
+      "point": "ECHO-1",
+      "time": "08:00",
+      "value": 4.0
+    },
+    {
+      "point": "ECHO-2",
+      "time": "09:00",
+      "value": 3.0
+    },
+    {
+      "point": "ECHO-3",
+      "time": "10:00",
+      "value": 3.0
+    }
+  ]
+}

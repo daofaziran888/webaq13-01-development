@@ -1,0 +1,22 @@
+{
+  "station": "青溪",
+  "edition": "复测",
+  "code": "Q2",
+  "rows": [
+    {
+      "point": "SAND-1",
+      "time": "08:00",
+      "value": 1.2
+    },
+    {
+      "point": "SAND-2",
+      "time": "09:00",
+      "value": 2.1
+    },
+    {
+      "point": "SAND-3",
+      "time": "10:00",
+      "value": 1.8
+    }
+  ]
+}

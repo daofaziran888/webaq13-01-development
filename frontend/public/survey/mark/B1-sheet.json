@@ -1,0 +1,22 @@
+{
+  "station": "白沙",
+  "edition": "初测",
+  "code": "B1",
+  "rows": [
+    {
+      "point": "MARK-1",
+      "time": "08:00",
+      "value": 20.0
+    },
+    {
+      "point": "MARK-2",
+      "time": "09:00",
+      "value": 21.0
+    },
+    {
+      "point": "MARK-3",
+      "time": "10:00",
+      "value": 19.0
+    }
+  ]
+}

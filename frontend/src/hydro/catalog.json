@@ -1,0 +1,122 @@
+[
+  {
+    "key": "crest",
+    "name": "洪峰过程",
+    "module": "water_level",
+    "attachment": "峰顶水尺照",
+    "reference": "基面校核单",
+    "unit": "m",
+    "report": "洪峰摘报",
+    "method": "最高"
+  },
+  {
+    "key": "rain",
+    "name": "雨段累积",
+    "module": "precip",
+    "attachment": "翻斗脉冲簿",
+    "reference": "停测时段表",
+    "unit": "mm",
+    "report": "雨情快讯",
+    "method": "合计"
+  },
+  {
+    "key": "sand",
+    "name": "输沙取样",
+    "module": "sediment",
+    "attachment": "滤膜称量单",
+    "reference": "样瓶交接簿",
+    "unit": "g/L",
+    "report": "泥沙整编",
+    "method": "均值"
+  },
+  {
+    "key": "ice",
+    "name": "冰塞巡查",
+    "module": "ice_report",
+    "attachment": "冰缘航拍图",
+    "reference": "断冰记录",
+    "unit": "cm",
+    "report": "冰情通报",
+    "method": "最高"
+  },
+  {
+    "key": "well",
+    "name": "井群降深",
+    "module": "gw_level",
+    "attachment": "井口标高册",
+    "reference": "停泵日历",
+    "unit": "m",
+    "report": "井群月结",
+    "method": "最高"
+  },
+  {
+    "key": "oxygen",
+    "name": "溶氧走航",
+    "module": "water_qual",
+    "attachment": "探头标定卡",
+    "reference": "平行样分析单",
+    "unit": "mg/L",
+    "report": "水质通报",
+    "method": "最低"
+  },
+  {
+    "key": "section",
+    "name": "河床断面",
+    "module": "cross_sect",
+    "attachment": "测深原图",
+    "reference": "断面桩表",
+    "unit": "m",
+    "report": "冲淤对照",
+    "method": "最低"
+  },
+  {
+    "key": "flow",
+    "name": "流量比测",
+    "module": "discharge",
+    "attachment": "垂线测速簿",
+    "reference": "评级曲线",
+    "unit": "m³/s",
+    "report": "流量旬报",
+    "method": "均值"
+  },
+  {
+    "key": "echo",
+    "name": "遥测到报",
+    "module": "telemetry",
+    "attachment": "报文原卷",
+    "reference": "发报计划",
+    "unit": "条",
+    "report": "通信日结",
+    "method": "合计"
+  },
+  {
+    "key": "evap",
+    "name": "蒸发池观测",
+    "module": "evap",
+    "attachment": "补水凭条",
+    "reference": "器差证书",
+    "unit": "mm",
+    "report": "蒸发月报",
+    "method": "合计"
+  },
+  {
+    "key": "mark",
+    "name": "洪痕复测",
+    "module": "flood_mark",
+    "attachment": "痕迹素描",
+    "reference": "高程引测表",
+    "unit": "m",
+    "report": "洪痕成果表",
+    "method": "最高"
+  },
+  {
+    "key": "rotor",
+    "name": "旋杯检定",
+    "module": "current_meter",
+    "attachment": "检定曲线图",
+    "reference": "转子装配册",
+    "unit": "r/s",
+    "report": "仪器放行单",
+    "method": "均值"
+  }
+]

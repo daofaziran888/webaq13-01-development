@@ -1,0 +1,22 @@
+{
+  "station": "青溪",
+  "edition": "复测",
+  "code": "Q2",
+  "rows": [
+    {
+      "point": "SECTION-1",
+      "time": "08:00",
+      "value": 7.0
+    },
+    {
+      "point": "SECTION-2",
+      "time": "09:00",
+      "value": 1.0
+    },
+    {
+      "point": "SECTION-3",
+      "time": "10:00",
+      "value": 8.0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "station": "白沙",
+  "edition": "初测",
+  "code": "B1",
+  "rows": [
+    {
+      "point": "SAND-1",
+      "time": "08:00",
+      "value": 2.8
+    },
+    {
+      "point": "SAND-2",
+      "time": "09:00",
+      "value": 3.4
+    },
+    {
+      "point": "SAND-3",
+      "time": "10:00",
+      "value": 2.2
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水文观测记录台 · 性能剖析看板</title>
+<style>
+  :root { --bg: #0a1628; --card: #101f33; --border: #1a2d47; --text: #c0d4ee; --muted: #5c7a9e; --accent: #27ae60; --warn: #f39c12; --danger: #e74c3c; --green: #2ecc71; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; background: var(--bg); color: var(--text); padding: 24px; min-height: 100vh; }
+  h1 { font-size: 1.4em; color: var(--accent); margin-bottom: 4px; }
+  h2 { font-size: 1.05em; color: var(--muted); margin-bottom: 16px; font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .card h3 { font-size: 0.82em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .metric { font-size: 2em; font-weight: 700; color: var(--accent); }
+  .metric.warn { color: var(--warn); }
+  .metric.danger { color: var(--danger); }
+  .metric.green { color: var(--green); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.78em; }
+  .bar-wrap { background: var(--border); border-radius: 3px; height: 8px; margin-top: 4px; }
+  .bar { background: var(--accent); border-radius: 3px; height: 100%; transition: width .3s; }
+  .bar.warn { background: var(--warn); }
+  .bar.danger { background: var(--danger); }
+  .section { margin-bottom: 28px; }
+  .snapshot-list { display: flex; gap: 8px; flex-wrap: wrap; }
+  .snapshot-item { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 8px 12px; font-size: 0.8em; cursor: pointer; transition: border-color .2s; }
+  .snapshot-item:hover { border-color: var(--accent); }
+  .snapshot-item.active { border-color: var(--accent); background: rgba(39,174,96,0.08); }
+  .timestamp { color: var(--muted); font-size: 0.75em; }
+  button { background: var(--accent); color: var(--bg); border: none; border-radius: 4px; padding: 8px 16px; font-size: 0.85em; cursor: pointer; transition: opacity .2s; font-family: inherit; }
+  button:hover { opacity: .85; }
+  button.small { padding: 4px 10px; font-size: 0.75em; }
+  .flex-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bottleneck-tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.72em; }
+  .bottleneck-tag.warn { background: rgba(243,156,18,0.15); color: var(--warn); }
+  .bottleneck-tag.danger { background: rgba(231,76,60,0.15); color: var(--danger); }
+</style>
+</head>
+<body>
+<nav class="flex-row" style="margin-bottom: 20px;">
+  <a href="/" style="color:var(--muted);text-decoration:none;">&larr; 返回工作台</a>
+</nav>
+<h1>水文观测记录台</h1>
+<h2>性能剖析看板 · Performance Dashboard</h2>
+
+<div class="section">
+  <div class="grid" id="stats-grid">
+    <div class="card"><h3>首次加载时间 (TTI)</h3><div class="metric" id="tti">-- ms</div></div>
+    <div class="card"><h3>CLS 累积位移</h3><div class="metric green" id="cls">--</div></div>
+    <div class="card"><h3>存储总大小</h3><div class="metric" id="storage-size">-- KB</div></div>
+    <div class="card"><h3>瓶颈检测</h3><div class="metric" id="bottleneck-count">--</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="flex-row" style="justify-content:space-between;margin-bottom:10px;">
+    <h3 style="color:var(--muted);text-transform:uppercase;font-size:0.85em;">模块读取耗时排行</h3>
+    <button class="small" id="refresh-btn">刷新数据</button>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>模块</th><th>读取耗时 (ms)</th><th>记录数</th><th>存储大小</th><th>耗时比</th></tr></thead>
+      <tbody id="module-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <h3 style="color:var(--muted);text-transform:uppercase;font-size:0.85em;margin-bottom:10px;">瓶颈告警</h3>
+  <div class="card" id="bottleneck-panel">
+    <p style="color:var(--muted);">点击"刷新数据"以检测瓶颈</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="flex-row" style="justify-content:space-between;margin-bottom:10px;">
+    <h3 style="color:var(--muted);text-transform:uppercase;font-size:0.85em;">历史快照</h3>
+    <button class="small" id="snapshot-btn">保存快照</button>
+  </div>
+  <div class="snapshot-list" id="snapshot-list">
+    <p style="color:var(--muted);">暂无历史快照</p>
+  </div>
+</div>
+
+<script type="module" src="./desk.js"></script>
+
+
+</body>
+</html>

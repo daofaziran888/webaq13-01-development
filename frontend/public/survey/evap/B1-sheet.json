@@ -1,0 +1,22 @@
+{
+  "station": "白沙",
+  "edition": "初测",
+  "code": "B1",
+  "rows": [
+    {
+      "point": "EVAP-1",
+      "time": "08:00",
+      "value": 3.0
+    },
+    {
+      "point": "EVAP-2",
+      "time": "09:00",
+      "value": 4.0
+    },
+    {
+      "point": "EVAP-3",
+      "time": "10:00",
+      "value": 2.0
+    }
+  ]
+}
